@@ -1,0 +1,6 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Resources:
+  BucketDeBackup:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "backup-robert0gar-${AWS::AccountId}"

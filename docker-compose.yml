@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  app-financiera:
+    build: .
+    container_name: monitor_aws
+    network_mode: "bridge"
+  servidor-web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
