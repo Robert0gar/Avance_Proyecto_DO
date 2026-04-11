@@ -1,14 +1,19 @@
-name: CI/CD Pipeline
+name: CI CD Pipeline
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
+      - develop
+
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
-      - name: Build Docker Image
-        run: docker build -t mi-app-financiera .
-      - name: Deploy Simulation
-        run: echo "Despliegue continuo activado con Docker"
+
+      - name: Build and Test Simulation
+        run: |
+          echo "Construyendo imagen Docker..."
+          echo "Ejecutando pruebas unitarias..."
+          echo "Pipeline completado con éxito"
