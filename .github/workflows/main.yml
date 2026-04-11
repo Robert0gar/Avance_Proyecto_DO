@@ -1,19 +1,10 @@
-name: CI CD Pipeline
-on:
-  push:
-    branches:
-      - main
-      - develop
+name: CI-CD-Pipeline
+on: [push]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Build and Test Simulation
-        run: |
-          echo "Construyendo imagen Docker..."
-          echo "Ejecutando pruebas unitarias..."
-          echo "Pipeline completado con éxito"
+      - uses: actions/checkout@v3
+      - name: Pipeline Status
+        run: echo "El pipeline se ha ejecutado correctamente."
